@@ -74,4 +74,16 @@ class Connection extends Model
     {
         return $this->hasMany(ConnectionShortcut::class)->orderBy('sort_order')->orderBy('name');
     }
+
+    /** Ambientes de log deste servidor (Análise de Log). */
+    public function logEnvironments(): HasMany
+    {
+        return $this->hasMany(LogEnvironment::class)->orderBy('sort_order')->orderBy('name');
+    }
+
+    /** Banco do Monitor de Tabulações deste servidor. */
+    public function tabulationSetting(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(TabulationSetting::class);
+    }
 }

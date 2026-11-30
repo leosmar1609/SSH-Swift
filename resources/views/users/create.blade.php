@@ -80,6 +80,18 @@
         </div>
 
         <div class="mb-4">
+            <label class="lp-form-label" for="profile">Perfil</label>
+            <select id="profile" name="profile" class="lp-input">
+                <option value="">— Sem perfil —</option>
+                @foreach(config('profiles') as $key => $label)
+                    <option value="{{ $key }}" {{ old('profile', null) === $key ? 'selected' : '' }}>{{ $label }}</option>
+                @endforeach
+            </select>
+            <div class="lp-form-hint">Define a equipe do usuário. Usado para liberar ambientes da Análise de Log.</div>
+            @error('profile')<div class="lp-invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+
+        <div class="mb-4">
             <label style="display:flex;align-items:center;gap:.6rem;cursor:pointer;font-size:13.5px;color:var(--lp-text)">
                 <input
                     type="checkbox"

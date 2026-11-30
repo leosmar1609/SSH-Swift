@@ -493,6 +493,14 @@
         <span style="color:var(--subtle)">{{ $connection->username }}&#64;{{ $connection->host }}:{{ $connection->port }}</span>
     </div>
     <div class="lp-topbar-right">
+        <a href="{{ route('loganalysis.index', ['connection' => $connection->id]) }}" class="lp-icon-btn" title="Analisar o log da API deste servidor">
+            <i class="bi bi-search"></i> Análise de Log
+        </a>
+        @if(auth()->user()->is_admin)
+        <a href="{{ route('tabulacoes.index', $connection) }}" class="lp-icon-btn" title="Monitor de Tabulações deste servidor">
+            <i class="bi bi-bar-chart-line"></i> Tabulações
+        </a>
+        @endif
         <button class="lp-icon-btn" data-bs-toggle="modal" data-bs-target="#searchModal" title="Pesquisar (Ctrl+P)">
             <i class="bi bi-search"></i> Pesquisar
         </button>

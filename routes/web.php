@@ -79,10 +79,27 @@ Route::middleware('auth')->group(function () {
     // ── Docs generator ──────────────────────────────────────────────────────
     Route::get('/docs', fn() => view('docs.index'))->name('docs.index');
 
-    // ── Guia do Log da API (documentação para leitura do log + analisador) ──
-    Route::get('/guia-log', fn() => view('logguide.index', [
-        'sample' => (string) @file_get_contents(resource_path('logguide/exemplo-log.txt')),
-    ]))->name('logguide.index');
+    // ── Guia do Log: como ler o log (todos os usuários) ─────────────────────
+    Route::get('/guia-log', [\App\Http\Controllers\LogGuideController::class, 'index'])->name('logguide.index');
+
+    // ── Análise de Log: buscar e analisar chamadas (todos os usuários) ──────
+    // Só leitura; cada um só vê os próprios servidores e ambientes.
+    Route::prefix('analise-log')->name('loganalysis.')
+        ->controller(\App\Http\Controllers\LogAnalysisController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/chamada', 'call')->name('call');
+            Route::post('/dia', 'day')->name('day');
+        });
+
+    // Ambientes de log de cada servidor (ex.: Cognitivo, IA — cada um com seu caminho).
+    // Só ADM configura; os usuários usam os ambientes que o ADM liberou.
+    Route::middleware('admin')->prefix('connections/{connection}/ambientes')->name('logenv.')
+        ->controller(\App\Http\Controllers\LogEnvironmentController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::put('/{environment}', 'update')->name('update');
+            Route::delete('/{environment}', 'destroy')->name('destroy');
+        });
 
     // ── HTTP Client ──────────────────────────────────────────────────────────
     Route::get('/httpclient', fn() => view('httpclient.index'))->name('httpclient.index');
@@ -98,4 +115,17 @@ Route::middleware('auth')->group(function () {
     Route::middleware('admin')->group(function () {
         Route::resource('users', UserController::class)->except(['show']);
     });
+
+    // ── Monitor de Tabulações de cada servidor (admin only) ─────────────────
+    // O banco é configurado uma vez por servidor (senha criptografada).
+    Route::middleware('admin')->prefix('connections/{connection}/tabulacoes')->name('tabulacoes.')
+        ->controller(\App\Http\Controllers\TabulacaoController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/configuracao', 'saveSettings')->name('settings.save');
+            Route::delete('/configuracao', 'destroySettings')->name('settings.destroy');
+            Route::post('/testar', 'test')->name('test');
+            Route::post('/analisar', 'analyze')->name('analyze');
+            Route::post('/registros', 'records')->name('records');
+            Route::post('/exportar', 'export')->name('export');
+        });
 });

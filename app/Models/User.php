@@ -18,7 +18,14 @@ class User extends Authenticatable
         'email',
         'password',
         'is_admin',
+        'profile',
     ];
+
+    /** Nome do perfil para exibir (Projetos, Suporte…). */
+    public function getProfileLabelAttribute(): ?string
+    {
+        return $this->profile ? (config('profiles')[$this->profile] ?? $this->profile) : null;
+    }
 
     protected $hidden = [
         'password',

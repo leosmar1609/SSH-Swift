@@ -21,6 +21,7 @@ class UpdateUserRequest extends FormRequest
             'email'    => ['required', 'email', Rule::unique('users', 'email')->ignore($userId)],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
             'is_admin' => ['boolean'],
+            'profile'  => ['nullable', 'string', \Illuminate\Validation\Rule::in(array_keys(config('profiles')))],
         ];
     }
 

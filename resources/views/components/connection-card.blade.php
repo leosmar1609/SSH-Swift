@@ -97,6 +97,18 @@
                         </a>
                     </li>
                     <li>
+                        <a class="lp-dropdown-item" href="{{ route('loganalysis.index', ['connection' => $connection->id]) }}">
+                            <i class="bi bi-search"></i> Análise de Log
+                        </a>
+                    </li>
+                    @if(auth()->user()->is_admin)
+                    <li>
+                        <a class="lp-dropdown-item" href="{{ route('tabulacoes.index', $connection) }}">
+                            <i class="bi bi-bar-chart-line"></i> Monitor de Tabulações
+                        </a>
+                    </li>
+                    @endif
+                    <li>
                         <button type="button" class="lp-dropdown-item btn-duplicate-conn" data-duplicate-url="{{ route('connections.duplicate', $connection) }}">
                             <i class="bi bi-copy"></i> Duplicar
                         </button>

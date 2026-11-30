@@ -29,6 +29,7 @@ class UserController extends Controller
             'email'    => $request->input('email'),
             'password' => $request->input('password'),
             'is_admin' => $request->boolean('is_admin'),
+            'profile'  => $request->input('profile') ?: null,
         ]);
 
         return redirect()
@@ -47,6 +48,7 @@ class UserController extends Controller
             'name'     => $request->input('name'),
             'email'    => $request->input('email'),
             'is_admin' => $request->boolean('is_admin'),
+            'profile'  => $request->input('profile') ?: null,
         ];
 
         if ($request->filled('password')) {

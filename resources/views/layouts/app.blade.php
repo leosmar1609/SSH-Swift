@@ -54,6 +54,11 @@
                 <i class="bi bi-journal-code me-1"></i>Guia do Log
             </a>
 
+            <a href="{{ route('loganalysis.index') }}"
+               class="lp-nav-link {{ request()->routeIs('loganalysis.*') ? 'active' : '' }}">
+                <i class="bi bi-search me-1"></i>Análise de Log
+            </a>
+
             <a href="{{ route('httpclient.index') }}" class="lp-nav-link" target="_blank" rel="noopener">
                 <i class="bi bi-send me-1"></i>HTTP
             </a>

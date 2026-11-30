@@ -18,6 +18,7 @@ class StoreUserRequest extends FormRequest
             'email'    => ['required', 'email', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'is_admin' => ['boolean'],
+            'profile'  => ['nullable', 'string', \Illuminate\Validation\Rule::in(array_keys(config('profiles')))],
         ];
     }
 

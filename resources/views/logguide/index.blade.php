@@ -3,166 +3,7 @@
 @section('title', 'Guia do Log')
 
 @push('styles')
-<style>
-    :root {
-        --lg-s1:  #58a6ff;
-        --lg-s2:  #bc8cff;
-        --lg-s3:  #d29922;
-        --lg-s4:  #39c5cf;
-        --lg-s5:  #3fb950;
-        --lg-err: #f85149;
-        --lg-sx:  #8b949e;
-    }
-    .lg-s1  { --c: var(--lg-s1); }
-    .lg-s2  { --c: var(--lg-s2); }
-    .lg-s3  { --c: var(--lg-s3); }
-    .lg-s4  { --c: var(--lg-s4); }
-    .lg-s5  { --c: var(--lg-s5); }
-    .lg-err { --c: var(--lg-err); }
-    .lg-sx  { --c: var(--lg-sx); }
-
-    .lg-section { margin-top: 2.75rem; scroll-margin-top: 72px; }
-    .lg-h2 { font-size: 18px; font-weight: 700; letter-spacing: -.2px; margin: 0 0 .35rem; display: flex; align-items: center; gap: .55rem; }
-    .lg-lead { color: var(--lp-text-muted); margin: 0 0 1.1rem; max-width: 760px; }
-    .lg-muted { color: var(--lp-text-muted); }
-    code, .lg-mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
-    p code, li code, td code { color: var(--lp-text); background: rgba(255,255,255,.06); padding: .05rem .35rem; border-radius: 4px; }
-
-    .lg-dot {
-        width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
-        display: inline-flex; align-items: center; justify-content: center;
-        font-size: 11.5px; font-weight: 700; color: #0d1117; background: var(--c, var(--lg-sx));
-    }
-
-    /* ── Fluxo ── */
-    .lg-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
-    .lg-step {
-        position: relative; display: block; text-decoration: none; color: var(--lp-text);
-        background: var(--lp-surface); border: 1px solid var(--lp-border); border-top: 3px solid var(--c);
-        border-radius: var(--lp-radius); padding: .9rem .85rem 1rem; transition: border-color .15s, transform .15s;
-    }
-    .lg-step:hover { color: var(--lp-text); transform: translateY(-2px); border-color: var(--c); }
-    .lg-step-top { display: flex; align-items: center; gap: .45rem; font-weight: 600; font-size: 13.5px; line-height: 1.3; }
-    .lg-step p { color: var(--lp-text-muted); font-size: 12.5px; margin: .5rem 0 .6rem; line-height: 1.45; }
-    .lg-chips { display: flex; flex-wrap: wrap; gap: .25rem; }
-    .lg-chip { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; padding: .05rem .4rem; border-radius: 4px; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); }
-    .lg-step:not(:last-child)::after {
-        content: '\F285'; font-family: 'bootstrap-icons'; position: absolute; right: -.55rem; top: 50%;
-        transform: translateY(-50%); z-index: 2; color: var(--lp-text-subtle); font-size: 12px;
-        background: var(--lp-bg); border-radius: 50%; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center;
-    }
-
-    /* ── Anatomia da linha ── */
-    .lg-anatomy { background: var(--lp-surface); border: 1px solid var(--lp-border); border-radius: var(--lp-radius); padding: 1.1rem 1.2rem; }
-    .lg-anatomy-line { font-family: 'JetBrains Mono', monospace; font-size: 13px; overflow-x: auto; white-space: nowrap; padding-bottom: .4rem; }
-    .lg-anatomy-line span { padding: .1rem .2rem; border-radius: 4px; border-bottom: 2px solid var(--c); }
-    .lg-legend { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .75rem; margin-top: .9rem; }
-    .lg-legend div { font-size: 12.5px; color: var(--lp-text-muted); border-left: 3px solid var(--c); padding-left: .6rem; line-height: 1.45; }
-    .lg-legend strong { color: var(--lp-text); display: block; font-size: 12.5px; }
-    .lg-a1 { --c: #8b949e; } .lg-a2 { --c: #58a6ff; } .lg-a3 { --c: #d29922; } .lg-a4 { --c: #3fb950; }
-
-    .lg-tips { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .75rem; margin-top: .9rem; }
-    .lg-tip { background: var(--lp-surface); border: 1px solid var(--lp-border); border-radius: var(--lp-radius); padding: .85rem 1rem; font-size: 13px; color: var(--lp-text-muted); line-height: 1.5; }
-    .lg-tip i { color: var(--lp-blue); margin-right: .3rem; }
-    .lg-tip strong { color: var(--lp-text); }
-
-    /* ── Etapas detalhadas ── */
-    .lg-stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem; padding: 1.4rem 0; border-top: 1px solid var(--lp-border-muted); scroll-margin-top: 72px; }
-    .lg-stage:first-of-type { border-top: 0; }
-    .lg-stage h3 { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; }
-    .lg-stage p { color: var(--lp-text-muted); font-size: 13.5px; margin-bottom: .7rem; }
-    .lg-check { list-style: none; padding: 0; margin: 0; font-size: 13px; }
-    .lg-check li { position: relative; padding-left: 1.35rem; margin-bottom: .4rem; color: var(--lp-text-muted); line-height: 1.5; }
-    .lg-check li::before { content: '\F26E'; font-family: 'bootstrap-icons'; position: absolute; left: 0; top: 0; color: var(--c); }
-    .lg-check strong { color: var(--lp-text); }
-    .lg-check-title { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; font-weight: 600; color: var(--lp-text-subtle); margin: .9rem 0 .45rem; }
-
-    /* ── Blocos de log ── */
-    .lg-blocks { display: flex; flex-direction: column; gap: .55rem; }
-    .lg-block { background: var(--lp-surface); border: 1px solid var(--lp-border); border-left: 3px solid var(--c); border-radius: var(--lp-radius-sm); overflow: hidden; }
-    .lg-block-head { display: flex; align-items: center; gap: .5rem; padding: .5rem .75rem; background: color-mix(in srgb, var(--c) 7%, transparent); flex-wrap: wrap; }
-    .lg-block-head .lg-dot { width: 18px; height: 18px; font-size: 10px; }
-    .lg-label { color: var(--c); font-weight: 500; font-size: 12.5px; word-break: break-all; }
-    .lg-callid { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--lp-text-muted); }
-    .lg-time { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--lp-text-subtle); white-space: nowrap; }
-    .lg-block-desc { font-size: 12.5px; color: var(--lp-text-muted); padding: .35rem .75rem 0; }
-    .lg-pre { margin: 0; padding: .55rem .75rem .65rem; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.55; color: var(--lp-text); white-space: pre-wrap; word-break: break-word; max-height: 340px; overflow: auto; }
-    .lg-k { color: #79c0ff; } .lg-op { color: var(--lp-text-subtle); } .lg-v { color: #e6edf3; }
-    .lg-empty { color: var(--lp-text-subtle); font-style: italic; }
-    .lg-item { color: var(--lp-text-subtle); }
-    .lg-json { color: #a5d6ff; }
-
-    /* ── Tabelas ── */
-    .lg-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--lp-surface); border: 1px solid var(--lp-border); border-radius: var(--lp-radius); overflow: hidden; }
-    .lg-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--lp-text-subtle); font-weight: 600; padding: .6rem .85rem; border-bottom: 1px solid var(--lp-border); background: var(--lp-surface-2); }
-    .lg-table td { padding: .6rem .85rem; border-bottom: 1px solid var(--lp-border-muted); color: var(--lp-text-muted); vertical-align: top; }
-    .lg-table tr:last-child td { border-bottom: 0; }
-    .lg-table td:first-child { color: var(--lp-text); }
-    .lg-table-wrap { overflow-x: auto; border-radius: var(--lp-radius); }
-
-    .lg-http { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; padding: .05rem .45rem; border-radius: 4px; background: rgba(139,148,158,.15); color: var(--lp-text-muted); white-space: nowrap; }
-    .lg-http-ok   { background: rgba(63,185,80,.14);  color: #3fb950; }
-    .lg-http-warn { background: rgba(210,153,34,.15); color: #e3b341; }
-    .lg-http-err  { background: rgba(248,81,73,.15);  color: #f85149; }
-
-    /* ── Analisador ── */
-    .lg-analyzer { background: var(--lp-surface); border: 1px solid var(--lp-border); border-radius: var(--lp-radius); padding: 1.1rem; }
-    .lg-input { width: 100%; min-height: 150px; resize: vertical; background: var(--lp-bg); color: var(--lp-text); border: 1px solid var(--lp-border); border-radius: var(--lp-radius-sm); padding: .65rem .8rem; font-family: 'JetBrains Mono', monospace; font-size: 12px; outline: none; }
-    .lg-input:focus { border-color: var(--lp-blue); box-shadow: 0 0 0 3px rgba(88,166,255,.15); }
-    .lg-actions { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-top: .65rem; }
-    .lg-privacy { font-size: 12px; color: var(--lp-text-subtle); margin-left: auto; display: flex; align-items: center; gap: .3rem; }
-    .lg-results { margin-top: 1.1rem; }
-    .lg-results-bar { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; margin-bottom: .65rem; }
-    .lg-results-bar .lp-input { max-width: 340px; }
-    .lg-calls tbody tr { cursor: pointer; }
-    .lg-calls tbody tr:hover td { background: rgba(255,255,255,.03); }
-    .lg-calls tbody tr.active td { background: rgba(88,166,255,.08); }
-    .lg-calls td code { word-break: break-all; }
-    .lg-calls-scroll { max-height: 340px; overflow: auto; border: 1px solid var(--lp-border); border-radius: var(--lp-radius); }
-    .lg-calls-scroll .lg-table { border: 0; border-radius: 0; }
-    .lg-calls-scroll th { position: sticky; top: 0; z-index: 1; }
-
-    .lg-verdict { display: inline-flex; align-items: center; gap: .3rem; font-size: 11.5px; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; white-space: nowrap; }
-    .lg-v-ok     { background: rgba(63,185,80,.14);  color: #3fb950; }
-    .lg-v-erro   { background: rgba(248,81,73,.15);  color: #f85149; }
-    .lg-v-alerta { background: rgba(210,153,34,.15); color: #e3b341; }
-    .lg-v-inc    { background: rgba(139,148,158,.15); color: #8b949e; }
-
-    .lg-detail { margin-top: 1.1rem; border-top: 1px solid var(--lp-border); padding-top: 1.1rem; }
-    .lg-detail-callid { font-size: 14px; display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
-    .lg-detail-callid code { font-size: 13px; word-break: break-all; }
-    .lg-detail-meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; margin-top: .45rem; font-size: 12.5px; color: var(--lp-text-muted); }
-    .lg-detail-meta strong { color: var(--lp-text); }
-    .lg-copy { background: none; border: 1px solid var(--lp-border); color: var(--lp-text-muted); border-radius: 5px; padding: 0 .35rem; font-size: 12px; cursor: pointer; }
-    .lg-copy:hover { color: var(--lp-text); border-color: var(--lp-text-subtle); }
-    .lg-mini-flow { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .9rem 0; }
-    .lg-mini { display: inline-flex; align-items: center; gap: .35rem; font-size: 12px; padding: .2rem .55rem .2rem .25rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); color: var(--lp-text); }
-    .lg-mini .lg-dot { width: 18px; height: 18px; font-size: 10px; }
-    .lg-mini-off { opacity: .35; }
-    .lg-mini-arrow { color: var(--lp-text-subtle); font-size: 10px; }
-    .lg-alert-err { display: flex; gap: .65rem; background: rgba(248,81,73,.08); border: 1px solid rgba(248,81,73,.35); border-radius: var(--lp-radius-sm); padding: .7rem .9rem; font-size: 13px; margin-bottom: .75rem; }
-    .lg-alert-err > i { color: var(--lg-err); font-size: 16px; }
-    .lg-alert-err ul { margin: .25rem 0 0; padding-left: 1.1rem; }
-    .lg-eps { display: flex; flex-direction: column; gap: .4rem; margin-bottom: .9rem; }
-    .lg-ep { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; font-size: 12.5px; background: var(--lp-surface-2); border: 1px solid var(--lp-border-muted); border-radius: var(--lp-radius-sm); padding: .45rem .7rem; }
-    .lg-ep code { color: var(--lp-text); }
-
-    .lg-toc { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
-    .lg-toc a { font-size: 12.5px; color: var(--lp-text-muted); text-decoration: none; border: 1px solid var(--lp-border); border-radius: 999px; padding: .2rem .7rem; }
-    .lg-toc a:hover { color: var(--lp-text); border-color: var(--lp-text-subtle); }
-
-    @media (max-width: 960px) {
-        .lg-flow { grid-template-columns: 1fr 1fr; }
-        .lg-step:not(:last-child)::after { display: none; }
-        .lg-stage { grid-template-columns: 1fr; }
-        .lg-legend, .lg-tips { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 560px) {
-        .lg-flow, .lg-legend, .lg-tips { grid-template-columns: 1fr; }
-        .lp-main { padding: 1.5rem 1rem; }
-        .lg-privacy { margin-left: 0; }
-    }
-</style>
+<link rel="stylesheet" href="{{ asset('css/log-guide.css') }}?v={{ @filemtime(public_path('css/log-guide.css')) }}">
 @endpush
 
 @section('content')
@@ -172,7 +13,7 @@
         <h1 class="lp-page-title">Guia do Log da API</h1>
         <p class="lp-page-subtitle">Como ler o log de uma chamada: do pedido do AGV até a resposta que ele recebe.</p>
     </div>
-    <a href="#analisar" class="btn-lp-primary"><i class="bi bi-search"></i> Analisar um log</a>
+    <a href="{{ route('loganalysis.index') }}" class="btn-lp-primary"><i class="bi bi-search"></i> Ir para a Análise de Log</a>
 </div>
 
 <nav class="lg-toc" aria-label="Seções">
@@ -181,7 +22,6 @@
     <a href="#etapas">As 5 etapas no log</a>
     <a href="#erros">Quando dá erro</a>
     <a href="#diagnostico">Onde olhar</a>
-    <a href="#analisar">Analisar um log</a>
     <a href="#glossario">Glossário</a>
 </nav>
 
@@ -371,42 +211,6 @@
     </div>
 </section>
 
-{{-- ── 6. Analisador ────────────────────────────────────────────────────── --}}
-<section class="lg-section" id="analisar">
-    <h2 class="lg-h2"><i class="bi bi-search" style="color:var(--lp-blue)"></i> Analisar um log</h2>
-    <p class="lg-lead">Cole um trecho do log ou abra o arquivo. A ferramenta separa as chamadas por CallID e mostra cada uma dividida nas 5 etapas.</p>
-
-    <div class="lg-analyzer">
-        <textarea id="lg-input" class="lg-input" spellcheck="false" placeholder="Cole aqui o trecho do log…"></textarea>
-        <div class="lg-actions">
-            <button type="button" class="btn-lp-primary" id="lg-run"><i class="bi bi-play-fill"></i> Analisar</button>
-            <label class="btn-lp-secondary" style="margin:0;cursor:pointer">
-                <i class="bi bi-folder2-open"></i> Abrir arquivo
-                <input type="file" id="lg-file" accept=".log,.txt,text/plain" hidden>
-            </label>
-            <button type="button" class="btn-lp-secondary" id="lg-example"><i class="bi bi-file-earmark-text"></i> Usar exemplo</button>
-            <button type="button" class="btn-lp-secondary" id="lg-clear"><i class="bi bi-x-lg"></i> Limpar</button>
-            <span class="lg-privacy"><i class="bi bi-shield-lock"></i> O log é lido só no seu navegador e não é enviado ao servidor. Senhas e tokens aparecem mascarados.</span>
-        </div>
-
-        <div id="lg-results" class="lg-results" hidden>
-            <div class="lg-results-bar">
-                <input type="search" id="lg-filter" class="lp-input" placeholder="Filtrar por CallID, método, rota ou texto…">
-                <span id="lg-count" class="lg-muted" style="font-size:12.5px"></span>
-            </div>
-            <div class="lg-calls-scroll">
-                <table class="lg-table lg-calls">
-                    <thead><tr><th>CallID</th><th>Hora</th><th>Método</th><th>Rota do cliente</th><th>HTTP</th><th>Situação</th></tr></thead>
-                    <tbody id="lg-calls-body"></tbody>
-                </table>
-            </div>
-            <div id="lg-detail" class="lg-detail" hidden></div>
-        </div>
-        <div id="lg-nothing" class="lg-muted" style="margin-top:.9rem;font-size:13px" hidden>
-            <i class="bi bi-info-circle"></i> Nenhuma chamada encontrada. Confira se o texto colado é do log da API: as linhas começam com data e hora, como <code>25/03/2026 08:47:53:334931 (CallID) (Bloco)</code>.
-        </div>
-    </div>
-</section>
 
 {{-- ── 7. Glossário ─────────────────────────────────────────────────────── --}}
 <section class="lg-section" id="glossario">
@@ -448,127 +252,6 @@
             <td>${esc(b.desc)}</td></tr>`;
     }).join('');
 
-    // ── Analisador ────────────────────────────────────────────────────────
-    const $ = id => document.getElementById(id);
-    const input = $('lg-input'), results = $('lg-results'), nothing = $('lg-nothing');
-    const body = $('lg-calls-body'), detail = $('lg-detail'), filter = $('lg-filter'), count = $('lg-count');
-    const MAX_ROWS = 500;
-    let calls = [], selected = null;
-
-    function searchText(c) {
-        const s = c.summary;
-        return (c.callid + ' ' + s.methods.join(' ') + ' ' + s.endpoints.map(e => e.endpoint).join(' ') + ' ' + s.errors.join(' ')).toLowerCase();
-    }
-
-    function analyze(text) {
-        const t0 = performance.now();
-        calls = LG.groupCalls(LG.parse(text));
-        calls.forEach(c => c._search = searchText(c));
-        selected = null;
-        detail.hidden = true;
-        filter.value = '';
-
-        results.hidden = calls.length === 0;
-        nothing.hidden = calls.length !== 0 || !text.trim();
-        if (!calls.length) return;
-
-        renderList();
-        if (calls.length === 1) select(calls[0]);
-        console.debug('[guia-log] %d chamadas em %d ms', calls.length, Math.round(performance.now() - t0));
-    }
-
-    function renderList() {
-        const q = filter.value.trim().toLowerCase();
-        // Mais recentes primeiro: é o que normalmente se procura.
-        const list = calls.filter(c => !q || c._search.includes(q)).reverse();
-        const shown = list.slice(0, MAX_ROWS);
-
-        count.textContent = `${list.length} de ${calls.length} chamada${calls.length === 1 ? '' : 's'}` +
-            (list.length > MAX_ROWS ? ` (mostrando as ${MAX_ROWS} mais recentes; use o filtro)` : '');
-
-        body.innerHTML = shown.map(c => {
-            const s = c.summary;
-            const http = s.endpoints.map(e => e.status != null ? `<span class="lg-http ${LG.statusClass(e.status)}">${e.status}</span>` : '').join(' ');
-            return `<tr data-id="${esc(c.callid)}" class="${c === selected ? 'active' : ''}">
-                <td><code>${esc(c.callid)}</code></td>
-                <td class="lg-mono" style="white-space:nowrap">${esc(s.time)}</td>
-                <td>${esc(s.methods.join(', ') || '—')}</td>
-                <td>${s.endpoints.map(e => `<code>${esc(e.endpoint)}</code>`).join('<br>') || '—'}</td>
-                <td>${http || '—'}</td>
-                <td>${LG.verdictBadge(s.verdict)}</td>
-            </tr>`;
-        }).join('') || `<tr><td colspan="6" class="lg-muted">Nenhuma chamada com esse filtro.</td></tr>`;
-    }
-
-    function select(call) {
-        selected = call;
-        detail.innerHTML = LG.renderCallDetail(call);
-        detail.hidden = false;
-        body.querySelectorAll('tr').forEach(tr => tr.classList.toggle('active', tr.dataset.id === call.callid));
-    }
-
-    body.addEventListener('click', e => {
-        const tr = e.target.closest('tr[data-id]');
-        if (!tr) return;
-        const call = calls.find(c => c.callid === tr.dataset.id);
-        if (call) {
-            select(call);
-            detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-    });
-
-    detail.addEventListener('click', e => {
-        const btn = e.target.closest('[data-copy]');
-        if (!btn) return;
-        copyText(btn.dataset.copy).then(() => {
-            btn.innerHTML = '<i class="bi bi-check2"></i>';
-            setTimeout(() => btn.innerHTML = '<i class="bi bi-clipboard"></i>', 1200);
-        });
-    });
-
-    function copyText(text) {
-        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-        // HTTP simples (sem HTTPS): clipboard API não está disponível.
-        const ta = document.createElement('textarea');
-        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } finally { ta.remove(); }
-        return Promise.resolve();
-    }
-
-    let filterTimer;
-    filter.addEventListener('input', () => { clearTimeout(filterTimer); filterTimer = setTimeout(renderList, 120); });
-
-    // Arquivo grande fica guardado aqui em vez de ir para o textarea.
-    let fileText = null, filePlaceholder = null;
-    const currentText = () => (fileText !== null && input.value === filePlaceholder) ? fileText : input.value;
-    const forgetFile = () => { fileText = filePlaceholder = null; };
-
-    $('lg-run').addEventListener('click', () => analyze(currentText()));
-    $('lg-example').addEventListener('click', () => { forgetFile(); input.value = SAMPLE; analyze(SAMPLE); });
-    $('lg-clear').addEventListener('click', () => { forgetFile(); input.value = ''; calls = []; results.hidden = true; nothing.hidden = true; input.focus(); });
-    input.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) analyze(currentText()); });
-
-    $('lg-file').addEventListener('change', e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-            const text = String(reader.result || '');
-            forgetFile();
-            // Arquivo grande não vai para o textarea (travaria a página); só é analisado.
-            if (text.length > 300000) {
-                fileText = text;
-                filePlaceholder = `[Arquivo ${file.name}: ${(file.size / 1048576).toFixed(1).replace('.', ',')} MB carregado. O conteúdo não é exibido aqui por ser grande.]`;
-                input.value = filePlaceholder;
-            } else {
-                input.value = text;
-            }
-            analyze(text);
-            e.target.value = '';
-        };
-        reader.readAsText(file);
-    });
 })();
 </script>
 @endpush
