@@ -133,16 +133,26 @@ class LogGuideServerSearchTest extends TestCase
         [$myConn] = $this->serverFor($other);
 
         // servidor de outro usuário
-        $this->actingAs($other)->postJson('/analise-log/dia', $this->ids($conn, $env))->assertNotFound();
+        $this->actingAs($other)->postJson('/analise-log/chamada', $this->ids($conn, $env) + ['callid' => 'X1'])->assertNotFound();
         // meu servidor, mas ambiente de outro servidor
-        $this->actingAs($other)->postJson('/analise-log/dia', ['connection_id' => $myConn->id] + $this->ids($conn, $env))->assertNotFound();
+        $this->actingAs($other)->postJson('/analise-log/chamada', ['connection_id' => $myConn->id, 'callid' => 'X1'] + $this->ids($conn, $env))->assertNotFound();
 
         $this->assertSame('', self::$lastBody);
     }
 
+    public function test_day_summary_is_admin_only(): void
+    {
+        $user = User::factory()->create(['is_admin' => false]);
+        [$conn, $env] = $this->serverFor($user);
+
+        $this->actingAs($user)->postJson('/analise-log/dia', $this->ids($conn, $env))->assertForbidden();
+        $this->assertSame('', self::$lastBody);
+        $this->actingAs($user)->get('/analise-log')->assertOk()->assertDontSee('Resumo do dia');
+    }
+
     public function test_day_summary_is_parsed(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['is_admin' => true]);
         [$conn, $env] = $this->serverFor($user);
         self::$reply = "CALL0\t25/03/2026\t07:47:53\t28073334.931\t28073512.682\tconsultaContrato\t\t1\tapi/calculo/parcela\x1F200\x1F104.120\x1F0\x1F\n"
                      . "ERR0\t25/03/2026\t07:49:03\t28143197.410\t28143201.270\t\tO vencimento deve ser menor que 31/03/2026\t0\tapi/calculo/formaPagamento\x1F200\x1F\x1F1\x1FO vencimento deve ser menor que 31/03/2026\n";

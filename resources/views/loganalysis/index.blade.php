@@ -108,7 +108,9 @@
                 </div>
                 <div class="la-actions">
                     <button type="button" class="btn-lp-primary" id="lg-find"><i class="bi bi-search"></i> Buscar chamada</button>
-                    <button type="button" class="btn-lp-secondary" id="lg-day"><i class="bi bi-speedometer2"></i> Resumo do dia</button>
+                    @if($canManage)
+                        <button type="button" class="btn-lp-secondary" id="lg-day"><i class="bi bi-speedometer2"></i> Resumo do dia</button>
+                    @endif
                 </div>
             </div>
         </div>
@@ -615,7 +617,7 @@
 
         $('lg-callid').addEventListener('keydown', e => { if (e.key === 'Enter') $('lg-find').click(); });
 
-        $('lg-day').addEventListener('click', async () => {
+        $('lg-day')?.addEventListener('click', async () => { // botão só existe para ADM
             if (!env()) { setStatus('Escolha (ou crie) um ambiente.', true); return; }
             setBusy(true);
             setStatus(`<i class="bi bi-arrow-repeat lp-spin"></i> Lendo o log de ${fmtDateBR($('lg-date').value)} (${esc(env().name)}) no servidor… arquivos grandes podem levar alguns segundos.`);

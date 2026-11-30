@@ -88,7 +88,8 @@ Route::middleware('auth')->group(function () {
         ->controller(\App\Http\Controllers\LogAnalysisController::class)->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('/chamada', 'call')->name('call');
-            Route::post('/dia', 'day')->name('day');
+            // Resumo do dia lê o log inteiro do dia: só administradores.
+            Route::post('/dia', 'day')->middleware('admin')->name('day');
         });
 
     // Ambientes de log de cada servidor (ex.: Cognitivo, IA — cada um com seu caminho).

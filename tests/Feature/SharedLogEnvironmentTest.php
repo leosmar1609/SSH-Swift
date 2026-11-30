@@ -79,7 +79,7 @@ class SharedLogEnvironmentTest extends TestCase
         $env   = $conn->logEnvironments()->create(['name' => 'Privado', 'path_pattern' => '/a/{Y}/{m}/{d}/x.log']);
 
         $this->actingAs($user)->get('/analise-log')->assertOk()->assertDontSee('Privado');
-        $this->actingAs($user)->postJson('/analise-log/dia', ['connection_id' => $conn->id, 'environment_id' => $env->id, 'date' => '2026-03-25'])
+        $this->actingAs($user)->postJson('/analise-log/chamada', ['connection_id' => $conn->id, 'environment_id' => $env->id, 'date' => '2026-03-25', 'callid' => 'X1'])
             ->assertNotFound();
         $this->assertSame([], self::$ran);
     }
@@ -112,7 +112,7 @@ class SharedLogEnvironmentTest extends TestCase
         $env = $a->logEnvironments()->create(['name' => 'IA', 'path_pattern' => '/ia.log', 'shared' => true]);
 
         // ambiente do servidor A pedindo pelo servidor B
-        $this->actingAs($user)->postJson('/analise-log/dia', ['connection_id' => $b->id, 'environment_id' => $env->id, 'date' => '2026-03-25'])
+        $this->actingAs($user)->postJson('/analise-log/chamada', ['connection_id' => $b->id, 'environment_id' => $env->id, 'date' => '2026-03-25', 'callid' => 'X1'])
             ->assertNotFound();
         $this->assertSame([], self::$ran);
     }
@@ -127,7 +127,7 @@ class SharedLogEnvironmentTest extends TestCase
         $admin->update(['is_admin' => false]);
 
         $this->actingAs($user)->get('/analise-log')->assertDontSee('"name":"IA"', false);
-        $this->actingAs($user)->postJson('/analise-log/dia', ['connection_id' => $conn->id, 'environment_id' => $env->id, 'date' => '2026-03-25'])
+        $this->actingAs($user)->postJson('/analise-log/chamada', ['connection_id' => $conn->id, 'environment_id' => $env->id, 'date' => '2026-03-25', 'callid' => 'X1'])
             ->assertNotFound();
     }
 }
