@@ -3,6 +3,7 @@
 --   1. connections.key_passphrase   (senha da chave SSH)
 --   2. log_environments             (ambientes da Análise de Log: "shared" e perfis)
 --      users.profile                (perfil do usuário)
+--      users.is_client / client_*   (conta de cliente: Consulta de JSONs)
 --   3. tabulation_settings          (banco do Monitor de Tabulações)
 --   4. registra as migrations (para o "artisan migrate" não rodar de novo)
 --
@@ -74,6 +75,42 @@ PREPARE stmt FROM @sql;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
 
+-- ── 2e. users: conta de cliente (Consulta de JSONs) ───────────────────
+-- Uma coluna por instrução: o MySQL 8 não aceita "AFTER" de uma coluna
+-- criada na mesma instrução.
+SET @tem_col := (
+    SELECT COUNT(*) FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'is_client'
+);
+SET @sql := IF(@tem_col = 0,
+    'ALTER TABLE `users` ADD COLUMN `is_client` tinyint(1) NOT NULL DEFAULT ''0'' AFTER `profile`',
+    'SELECT ''is_client já existe'' AS aviso');
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+SET @tem_col := (
+    SELECT COUNT(*) FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'client_crms'
+);
+SET @sql := IF(@tem_col = 0,
+    'ALTER TABLE `users` ADD COLUMN `client_crms` varchar(255) NULL AFTER `is_client`',
+    'SELECT ''client_crms já existe'' AS aviso');
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+SET @tem_col := (
+    SELECT COUNT(*) FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'client_environments'
+);
+SET @sql := IF(@tem_col = 0,
+    'ALTER TABLE `users` ADD COLUMN `client_environments` text NULL AFTER `client_crms`',
+    'SELECT ''client_environments já existe'' AS aviso');
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
 -- ── 3. tabulation_settings ────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS `tabulation_settings` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -100,11 +137,13 @@ SELECT m.nome, @lote FROM (
     UNION ALL SELECT '2026_11_28_000001_create_tabulation_settings_table'
     UNION ALL SELECT '2026_11_30_000000_add_shared_to_log_environments_table'
     UNION ALL SELECT '2026_11_30_000001_add_profiles_to_users_and_log_environments'
+    UNION ALL SELECT '2026_12_02_000000_add_client_fields_to_users_table'
 ) AS m
 WHERE NOT EXISTS (SELECT 1 FROM `migrations` x WHERE x.`migration` = m.nome);
 
 -- ── Conferência ───────────────────────────────────────────────────────
 SELECT TABLE_NAME AS tabela FROM information_schema.TABLES
 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN ('log_environments', 'tabulation_settings');
-SELECT `migration`, `batch` FROM `migrations` WHERE `migration` LIKE '2026_11_%' ORDER BY `id`;
+SELECT `migration`, `batch` FROM `migrations` WHERE `migration` LIKE '2026_1%' ORDER BY `id`;
 SHOW COLUMNS FROM `log_environments` LIKE 'shared';
+SHOW COLUMNS FROM `users` WHERE `Field` IN ('profile', 'is_client', 'client_crms', 'client_environments');

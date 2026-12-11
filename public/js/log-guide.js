@@ -107,7 +107,8 @@
     }
 
     function parse(text) {
-        const lines = String(text || '').split(/\r?\n/);
+        // \r solto também quebra linha: há logs com duas linhas coladas por um \r.
+        const lines = String(text || '').split(/\r\n|\r|\n/);
         const blocks = [];
         let cur = null;
 
@@ -173,7 +174,7 @@
         for (const b of call.blocks) {
             const st = b.info.stage;
 
-            if (/^INICIO\b/i.test(b.label)) {
+            if (/^(INICIO|Tentativas|CamposValues)\b/i.test(b.label)) { // nem todo cliente loga o INICIO
                 const m = methodOf(b.label);
                 if (m && !methods.includes(m)) methods.push(m);
             }

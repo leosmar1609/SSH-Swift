@@ -29,7 +29,8 @@
 
     {{-- Navbar --}}
     <nav class="lp-navbar">
-        <a href="{{ route('connections.index') }}" class="lp-brand" title="TechIA Panel">
+        @php($isClient = auth()->check() && auth()->user()->is_client)
+        <a href="{{ $isClient ? route('clientjson.index') : route('connections.index') }}" class="lp-brand" title="TechIA Panel">
             <div class="lp-brand-icon">
                 <i class="bi bi-terminal-fill"></i>
             </div>
@@ -39,6 +40,19 @@
         <div class="lp-nav-sep"></div>
 
         <div class="lp-nav-links">
+            @if($isClient)
+                {{-- Conta de cliente: só a consulta de JSONs e os formatadores --}}
+                <a href="{{ route('clientjson.index') }}"
+                   class="lp-nav-link {{ request()->routeIs('clientjson.*') ? 'active' : '' }}">
+                    <i class="bi bi-file-earmark-code me-1"></i>Consulta de JSONs
+                </a>
+                <a href="{{ route('jsonformatter.index') }}" class="lp-nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-braces me-1"></i>JSON
+                </a>
+                <a href="{{ route('xmlformatter.index') }}" class="lp-nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-code-slash me-1"></i>XML
+                </a>
+            @else
             <a href="{{ route('connections.index') }}"
                class="lp-nav-link {{ request()->routeIs('connections.*') ? 'active' : '' }}">
                 <i class="bi bi-hdd-network me-1"></i>Servidores
@@ -73,12 +87,17 @@
 
             @auth
                 @if(auth()->user()->is_admin)
+                    <a href="{{ route('clientjson.index') }}"
+                       class="lp-nav-link {{ request()->routeIs('clientjson.*') ? 'active' : '' }}">
+                        <i class="bi bi-file-earmark-code me-1"></i>Consulta de JSONs
+                    </a>
                     <a href="{{ route('users.index') }}"
                        class="lp-nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
                         <i class="bi bi-people me-1"></i>Usuários
                     </a>
                 @endif
             @endauth
+            @endif
         </div>
 
         <div class="lp-navbar-right">

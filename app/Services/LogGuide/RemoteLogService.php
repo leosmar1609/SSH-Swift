@@ -65,7 +65,8 @@ class RemoteLogService
         $max = (int) config('logguide.max_call_bytes');
         $id  = $this->posixQuote($callId);
 
-        return "awk -v id={$id} '{ sub(/\\r\$/, \"\") } index(\$0, \") CallID: \") { p = index(\$0, \") CallID: \"); c = substr(\$0, p + 10); sub(/ +\$/, \"\", c); inb = (c == id) } inb' \"\$F\" | head -c {$max}";
+        // RS aceita \r\n, \r e \n: algumas linhas do log vêm coladas com um \r solto.
+        return "awk -v id={$id} 'BEGIN { RS = \"\\r\\n|\\r|\\n\" } { sub(/\\r\$/, \"\") } index(\$0, \") CallID: \") { p = index(\$0, \") CallID: \"); c = substr(\$0, p + 10); sub(/ +\$/, \"\", c); inb = (c == id) } inb' \"\$F\" | head -c {$max}";
     }
 
     public function summaryScript(): string
@@ -82,7 +83,7 @@ class RemoteLogService
      * (Sem aspas simples aqui dentro — o programa vai entre aspas simples no bash.)
      */
     private const SUMMARY_AWK = <<<'AWK'
-BEGIN { CONVFMT = "%.3f"; OFMT = "%.3f" }
+BEGIN { CONVFMT = "%.3f"; OFMT = "%.3f"; RS = "\r\n|\r|\n" }
 function tms(t,   a, n) { n = split(t, a, ":"); return ((a[1] * 3600 + a[2] * 60 + a[3]) * 1000) + (n > 3 ? ("0." a[4]) * 1000 : 0) }
 function addep(c, ep) { if (index(SUBSEP eps[c] SUBSEP, SUBSEP ep SUBSEP) == 0) eps[c] = eps[c] (eps[c] == "" ? "" : SUBSEP) ep }
 { sub(/\r$/, "") }
@@ -98,7 +99,7 @@ index($0, ") CallID: ") {
     if (match(label, /\[[^]]*\]/)) ep = substr(label, RSTART + 1, RLENGTH - 2)
     else if (match(label, /\) *- */)) { ep = substr(label, RSTART + RLENGTH); sub(/^Tratado/, "", ep); sub(/^ +/, "", ep); sub(/ +$/, "", ep) }
     blk = ""
-    if (label ~ /^INICIO/) {
+    if (label ~ /^(INICIO|Tentativas|CamposValues)/) {
         if (match(label, /\([^()]*\)$/)) { m = substr(label, RSTART + 1, RLENGTH - 2); if (index("," meth[c] ",", "," m ",") == 0) meth[c] = meth[c] (meth[c] == "" ? "" : ",") m }
     }
     else if (label ~ /^(WebServer *\(Envio\)|Dados\[|URL\[|Header\[)/) { if (ep != "") { sent[c, ep] = ms; addep(c, ep) } }

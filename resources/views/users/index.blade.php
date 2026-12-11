@@ -64,6 +64,11 @@
                                     <i class="bi bi-person me-1"></i>Usuário
                                 </span>
                             @endif
+                            @if($user->is_client)
+                                <span style="background:rgba(251,191,36,.1);color:#fcd34d;font-size:11px;font-weight:600;padding:.2rem .55rem;border-radius:20px;border:1px solid rgba(251,191,36,.3);margin-left:.25rem">
+                                    <i class="bi bi-building me-1"></i>Cliente · {{ $user->client_crms }}
+                                </span>
+                            @endif
                             @if($user->profile_label)
                                 <span style="background:rgba(168,85,247,.1);color:#d8b4fe;font-size:11px;font-weight:500;padding:.2rem .55rem;border-radius:20px;border:1px solid rgba(168,85,247,.25);margin-left:.25rem">
                                     <i class="bi bi-people me-1"></i>{{ $user->profile_label }}

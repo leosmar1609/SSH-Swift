@@ -1,0 +1,44 @@
+02/12/2026 14:56:44:627061 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (Tentativas (gravarAcordo)) CallID: Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@
+02/12/2026 14:56:44:627078 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (Tentativas (gravarAcordo)) Type: Tentativas (gravarAcordo)
+02/12/2026 14:56:44:627086 () (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@)  Tentativas:1
+
+02/12/2026 14:56:44:628349 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (CamposValues (gravarAcordo)) CallID: Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@
+02/12/2026 14:56:44:628362 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (CamposValues (gravarAcordo)) Type: CamposValues (gravarAcordo)
+02/12/2026 14:56:44:628373 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (CamposValues (gravarAcordo))  crm => cyber_volks
+02/12/2026 14:56:44:628378 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (CamposValues (gravarAcordo))  callid => Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@
+02/12/2026 14:56:44:628383 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (CamposValues (gravarAcordo))  vlrEntrada => 2272.54
+02/12/2026 14:56:44:628479 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (CamposValues (gravarAcordo))  cdAscob => ADVBRV
+
+02/12/2026 14:56:44:629503 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (WebServer (URL) - conppwResources/agreements/v1/cadastraAcordo) CallID: Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@
+02/12/2026 14:56:44:629517 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (WebServer (URL) - conppwResources/agreements/v1/cadastraAcordo) Type: WebServer (URL) - conppwResources/agreements/v1/cadastraAcordo
+02/12/2026 14:56:44:629522 () (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@)  https://cobranca-api.bancovw.com.br/
+
+02/12/2026 14:56:44:630392 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (WebServer(Envio) - conppwResources/agreements/v1/cadastraAcordo) CallID: Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@
+02/12/2026 14:56:44:630405 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (WebServer(Envio) - conppwResources/agreements/v1/cadastraAcordo) Type: WebServer(Envio) - conppwResources/agreements/v1/cadastraAcordo
+02/12/2026 14:56:44:630411 (1) (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@)  vlrEntrada => 2272.54
+
+02/12/2026 14:56:44:631377 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (Dados[conppwResources/agreements/v1/cadastraAcordo][JSON]) CallID: Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@
+02/12/2026 14:56:44:631388 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (Dados[conppwResources/agreements/v1/cadastraAcordo][JSON]) Type: Dados[conppwResources/agreements/v1/cadastraAcordo][JSON]02/12/2026 14:56:44:631394 () (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@)  {"vlrEntrada": 2272.54, "diasCarencia": 0, "periodicidade": "MONTHLY", "tipoContato": "B", "cpfCnpj": "12345678909","qtdParcelas": 1, "vlrNegociado": 2272.54, "vlrNegociadoSemJurHono": 2066.14,"vlrHonorarios": 206.40, "cdTipoAcordo": "VWFS10", "contratos": [{"grupo": "3", "contrato": "0040020000000055404347000"}], "parcelas": [{"grupo": "3", "contrato": "0040020000000055404347000", "nrParcela": "16"}], "parcelasAgr": [{"numeroParcela":0,"dtVencimento":"2026-12-04T00:00:00-03:00","dtInicial":null,"vlrParcela":2281.44,"vlrJuros":8.1,"vlrImposto":null,"vlrSaldo":0,"vlrAmortizacao":2273.34}], "cdAscob": "ADVBRV"}
+
+02/12/2026 14:56:44:632192 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (URL[conppwResources/agreements/v1/cadastraAcordo]) CallID: Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@
+02/12/2026 14:56:44:632204 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (URL[conppwResources/agreements/v1/cadastraAcordo]) Type: URL[conppwResources/agreements/v1/cadastraAcordo]
+02/12/2026 14:56:44:632209 () (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@)  https://cobranca-api.bancovw.com.br/conppwResources/agreements/v1/cadastraAcordo
+
+02/12/2026 14:56:44:633044 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (Header[conppwResources/agreements/v1/cadastraAcordo]a) CallID: Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@
+02/12/2026 14:56:44:633055 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (Header[conppwResources/agreements/v1/cadastraAcordo]a) Type: Header[conppwResources/agreements/v1/cadastraAcordo]a
+02/12/2026 14:56:44:633061 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (Header[conppwResources/agreements/v1/cadastraAcordo]a)  0 => Authorization:Basic QUJDREVGOlNFTkhBX0ZBTFNBX0RFX1RFU1RF
+
+02/12/2026 14:56:47:064201 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (RetornoObj[conppwResources/agreements/v1/cadastraAcordo]) CallID: Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@
+02/12/2026 14:56:47:064257 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (RetornoObj[conppwResources/agreements/v1/cadastraAcordo]) Type: RetornoObj[conppwResources/agreements/v1/cadastraAcordo]
+02/12/2026 14:56:47:064309 () (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@)  {"code":200,"message":"Promessa de pagamento gerada com sucesso.","idAcordo":5738344,"status":"A","contratos":[{"grupo":"3","contrato":"0040020000000055404347000"}],"parcelas":[{"grupo":"3","contrato":"0040020000000055404347000","nrParcela":16}],"boletos":[{"idAcordo":5738344,"numeroParcela":0,"nossoNumero":"002406066326","linhaDigitavel":"23793.19003 90024.060668 32002.839705 8 16500000228144"}]}
+
+02/12/2026 14:56:47:066792 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (RetornoHeader[conppwResources/agreements/v1/cadastraAcordo]) CallID: Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@
+02/12/2026 14:56:47:066823 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (RetornoHeader[conppwResources/agreements/v1/cadastraAcordo]) Type: RetornoHeader[conppwResources/agreements/v1/cadastraAcordo]
+02/12/2026 14:56:47:066839 () (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@)  200
+
+02/12/2026 14:56:47:069806 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (Retorno[conppwResources/agreements/v1/cadastraAcordo]-Array) CallID: Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@
+02/12/2026 14:56:47:069836 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (Retorno[conppwResources/agreements/v1/cadastraAcordo]-Array) Type: Retorno[conppwResources/agreements/v1/cadastraAcordo]-Array02/12/2026 14:56:47:069849 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (Retorno[conppwResources/agreements/v1/cadastraAcordo]-Array)  code => 200
+02/12/2026 14:56:47:069886 (1) (1)  grupo => 3
+
+02/12/2026 14:56:47:074410 (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@) (WebServer(Retorno) - TratadoconppwResources/agreements/v1/cadastraAcordo) CallID: Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@
+02/12/2026 14:56:47:074453 (1) (Zto4Yqpc53ysb8fV9O8VsYVFj6DI94W19@)  code => 200

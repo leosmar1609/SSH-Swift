@@ -18,9 +18,17 @@ Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
 
 // ── Authenticated ────────────────────────────────────────────────────────────
-Route::middleware('auth')->group(function () {
+// 'staff': conta de cliente só abre a Consulta de JSONs e os formatadores.
+Route::middleware(['auth', 'staff'])->group(function () {
 
     Route::get('/', fn() => redirect()->route('connections.index'));
+
+    // ── Consulta de JSONs (conta de cliente) ────────────────────────────────
+    Route::prefix('consulta-json')->name('clientjson.')
+        ->controller(\App\Http\Controllers\ClientJsonController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/chamada', 'call')->middleware('throttle:30,1')->name('call');
+        });
 
     // Keep-alive ping — hit periodically from long-lived pages (editor, terminal)
     // so the session's last-activity keeps refreshing and CSRF tokens don't go stale.

@@ -79,7 +79,9 @@
             >
         </div>
 
-        <div class="mb-4">
+        @include('users._account_type', ['user' => $user ?? null, 'environments' => $environments])
+
+        <div class="mb-4 staff-only">
             <label class="lp-form-label" for="profile">Perfil</label>
             <select id="profile" name="profile" class="lp-input">
                 <option value="">— Sem perfil —</option>
@@ -91,7 +93,7 @@
             @error('profile')<div class="lp-invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
-        <div class="mb-4">
+        <div class="mb-4 staff-only">
             <label style="display:flex;align-items:center;gap:.6rem;cursor:pointer;font-size:13.5px;color:var(--lp-text)">
                 <input
                     type="checkbox"
